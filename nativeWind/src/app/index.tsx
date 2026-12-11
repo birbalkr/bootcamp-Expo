@@ -1,4 +1,5 @@
-import { Text, useWindowDimensions, View } from "react-native";
+import Button from "@/components/ui/Button";
+import { Alert, Text, useWindowDimensions, View } from "react-native";
 import "../../global.css";
 
 export default function Index() {
@@ -12,13 +13,22 @@ export default function Index() {
       <Text> {fontScale} </Text>
       <Text> {scale} </Text>
 
-      <Text className={``} style={{ fontSize: 20 * fontScale}}>Hello</Text>
+      <Text className={``} style={{ fontSize: 20 * fontScale }}>Hello</Text>
 
       <View style={{ padding: width < 400 ? 16 : 24 }}>
-      <Text style={{ fontSize: width < 400 ? 16 : 20 }}>
-        Responsive Expo UI
-      </Text>
-    </View>
+        <Text style={{ fontSize: width < 400 ? 16 : 20 }}>
+          Responsive Expo UI
+        </Text>
+        <Button title="click me" onPress={() => {
+          Alert.alert("click button",
+            'This cannot be undone.',
+            [
+              { text: 'Cancel', style: 'cancel' },
+              { text: 'Delete', style: 'destructive', onPress: () => console.log('Deleted') },
+            ]
+          )
+        }} />
+      </View>
 
     </View>
   );
