@@ -1,10 +1,15 @@
 import Button from "@/components/ui/Button";
-import { Alert, Text, useWindowDimensions, View } from "react-native";
+import useToggle from "@/hooks/useToggle";
+import { Alert, Dimensions, Text, useWindowDimensions, View } from "react-native";
 import "../../global.css";
 
 export default function Index() {
-
+  const windowWidth = Dimensions.get('window').width;
+  const windowHeight = Dimensions.get('window').height;
   const { height, fontScale, scale, width } = useWindowDimensions()
+  const { value, toggle, open, close } = useToggle();
+
+
   return (
     <View className="bg-orange-300">
       <Text className="text-2xl text-red-600">Edit src/app/index.tsx to edit this screen.</Text>
@@ -12,6 +17,8 @@ export default function Index() {
       <Text> {width} </Text>
       <Text> {fontScale} </Text>
       <Text> {scale} </Text>
+      <Text> {windowHeight} </Text>
+      <Text> {windowWidth} </Text>
 
       <Text className={``} style={{ fontSize: 20 * fontScale }}>Hello</Text>
 
@@ -30,6 +37,9 @@ export default function Index() {
         }} />
       </View>
 
+
+      <Button title="Toggle" onPress={toggle} />
+      <Text className={`text-2xl / ${fontScale}`}>{value ? "Visible" : "Hidden"}</Text>
     </View>
   );
 }
