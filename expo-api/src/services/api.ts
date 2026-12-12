@@ -1,0 +1,15 @@
+
+import axios from "axios";
+
+
+
+// Configure Axios or API Instance
+const api = axios.create({
+    baseURL: "https://dummyjson.com",
+    timeout: 15000,
+    headers: {
+        "Content-Type": "application/json",
+    },
+});
+
+export default api;
