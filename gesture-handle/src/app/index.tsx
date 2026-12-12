@@ -1,48 +1,33 @@
 
+import { useState } from "react";
 import { StyleSheet, Text, View } from "react-native";
 import { Gesture, GestureDetector } from "react-native-gesture-handler";
-import Animated, {
-  useAnimatedStyle,
-  useSharedValue,
-} from "react-native-reanimated";
 
-export default function PanExample() {
-  const x = useSharedValue(0);
-  const y = useSharedValue(0);
+export default function LongPressExample() {
+  const [message, setMessage] = useState("Hold the card");
 
-  const pan = Gesture.Pan()
-    .onUpdate((event) => {
-      x.value = event.translationX;
-      y.value = event.translationY;
+  const longPress = Gesture.LongPress()
+    .minDuration(800)
+    .onStart(() => {
+      setMessage("Long Press Detected!");
     });
-
-  const animatedStyle = useAnimatedStyle(() => ({
-    transform: [
-      { translateX: x.value },
-      { translateY: y.value },
-    ],
-  }));
 
   return (
     <View style={styles.container}>
-      <GestureDetector gesture={pan}>
-        <Animated.View style={[styles.card, animatedStyle]}>
-          <Text style={styles.text}>Drag Me</Text>
-        </Animated.View>
+      <GestureDetector gesture={longPress}>
+        <View style={styles.card}>
+          <Text style={styles.text}>Hold Me</Text>
+        </View>
       </GestureDetector>
+
+      <Text style={styles.result}>{message}</Text>
     </View>
   );
 }
 
 const styles = StyleSheet.create({
   container: { flex: 1, justifyContent: "center", alignItems: "center" },
-  card: {
-    width: 150,
-    height: 150,
-    backgroundColor: "#16a34a",
-    borderRadius: 20,
-    justifyContent: "center",
-    alignItems: "center",
-  },
-  text: { color: "white", fontSize: 20, fontWeight: "bold" },
+  card: { backgroundColor: "#9333ea", padding: 40, borderRadius: 15 },
+  text: { color: "white", fontSize: 20 },
+  result: { marginTop: 20, fontSize: 18 },
 });
